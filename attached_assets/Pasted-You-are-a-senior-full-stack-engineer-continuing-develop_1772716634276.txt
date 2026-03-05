@@ -1,0 +1,314 @@
+You are a senior full-stack engineer continuing development of a classified ads marketplace called AdPanda.
+
+Do not rebuild the project.
+
+Audit the existing code and complete the missing functionality so the platform becomes a fully working local classifieds marketplace for the United Kingdom and Ireland.
+
+---
+
+BRAND
+
+Platform name: AdPanda
+
+Logo:
+Simple panda head icon next to the text "AdPanda".
+
+Primary colors:
+Black #111827
+Green #22c55e
+White background
+
+Ensure the logo appears in the header on every page.
+
+---
+
+CORE FEATURES THAT MUST WORK
+
+Users must be able to:
+
+Register
+Login
+Logout
+Post adverts
+Upload up to 7 photos
+Browse adverts
+Search adverts
+View advert details
+Contact sellers
+Send messages
+Receive messages
+View their ads in dashboard
+Edit ads
+Delete ads
+
+All data must persist in PostgreSQL.
+
+---
+
+ROUTING
+
+Ensure the following pages exist and work without 404 errors:
+
+/
+/browse
+/ads/:id
+/post-ad
+/edit-ad/:id
+/dashboard
+/messages
+/login
+/register
+/account
+
+Fix all navigation links.
+
+Use:
+
+import { Link } from "wouter"
+
+Ensure routes work when refreshing the page on Render.
+
+---
+
+POST AD SYSTEM
+
+Users must be logged in to create adverts.
+
+Fields:
+
+title
+description
+price
+category
+location
+condition
+images
+
+Images must allow up to 7 uploads.
+
+Implement:
+
+image preview
+remove image
+gallery on ad page
+
+Images can be stored as URLs or base64.
+
+---
+
+AD DETAILS PAGE
+
+Display:
+
+title
+price
+description
+location
+seller name
+posted date
+image gallery slider
+
+Include button:
+
+Contact Seller
+
+---
+
+MESSAGING SYSTEM
+
+Implement messaging between buyers and sellers.
+
+Database table:
+
+messages
+
+id
+adId
+senderId
+receiverId
+content
+createdAt
+
+API routes:
+
+GET /api/messages
+POST /api/messages
+
+Sender ID must come from JWT token.
+
+Receiver ID must equal ad.userId.
+
+Users must see conversations on the /messages page.
+
+---
+
+DASHBOARD
+
+Dashboard must show:
+
+My Ads
+Messages
+Account Info
+
+My Ads section must allow:
+
+Edit
+Delete
+Mark as Sold
+View listing
+
+Ensure dashboard updates automatically after changes.
+
+---
+
+SEARCH SYSTEM
+
+Add search and filtering on browse page.
+
+Filters:
+
+keyword
+category
+location
+price range
+
+Results should update dynamically.
+
+---
+
+SAVED ADS FEATURE (FULLY WORKING)
+
+Users must be able to save adverts.
+
+Add heart icon on ad cards.
+
+Create database table:
+
+favourites
+
+id
+userId
+adId
+createdAt
+
+Add page:
+
+/saved
+
+Users can view saved ads.
+
+---
+
+SELLER PROFILE
+
+Each seller must have a profile page.
+
+Display:
+
+username
+total ads
+join date
+
+---
+
+AD EXPIRY
+
+Ads should expire automatically after 30 days.
+
+Add field:
+
+expiresAt
+
+Expired ads should hide from browse results.
+
+---
+
+PROMOTED ADS (COMING SOON)
+
+Prepare the system for paid promotions but do not enable payments yet.
+
+Add fields to ads table:
+
+promotionType
+isFeatured
+featuredUntil
+
+On Post Ad page show promotion options:
+
+Standard Listing – Free
+Featured Listing – £3 (Coming Soon)
+Homepage Boost – £7 (Coming Soon)
+Premium Top Listing – £12 (Coming Soon)
+
+If a user selects a paid promotion show message:
+
+"Promoted ads will be available soon."
+
+Do not integrate payment systems yet.
+
+---
+
+UI REQUIREMENTS
+
+Ensure the UI is clean and usable.
+
+Fix common problems such as:
+
+text overlapping inputs
+labels inside fields blocking typing
+broken spacing
+unresponsive layout
+
+All forms must use:
+
+Label above input
+Input
+Spacing between fields
+
+Use a card layout for ads.
+
+---
+
+DATABASE TABLES
+
+users
+ads
+messages
+favourites
+
+Ensure proper relationships:
+
+ads.userId → users.id
+messages.senderId → users.id
+messages.receiverId → users.id
+favourites.userId → users.id
+
+---
+
+DEPLOYMENT
+
+Ensure the project works when deployed to Render.
+
+Express server must serve React correctly using:
+
+app.use(express.static)
+
+and fallback route for SPA.
+
+---
+
+FINAL RESULT
+
+AdPanda must function like a simplified version of Gumtree where users can:
+
+register
+login
+post adverts
+upload images
+browse ads
+search listings
+contact sellers
+save ads
+manage listings
+
+Promoted ads must appear in the UI but display "Coming Soon".

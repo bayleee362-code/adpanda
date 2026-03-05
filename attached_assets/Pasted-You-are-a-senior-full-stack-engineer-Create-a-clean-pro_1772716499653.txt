@@ -1,0 +1,351 @@
+You are a senior full-stack engineer.
+
+Create a clean, production-ready full stack web application called **AdPanda**.
+
+AdPanda is a local classified adverts marketplace similar to Gumtree where users can buy and sell locally.
+
+The application must be structured properly from the start to avoid UI bugs, routing issues, and deployment problems.
+
+The code must be clean, modular, and ready to deploy to Render and store in GitHub.
+
+---
+
+BRAND
+
+Application Name: AdPanda
+
+Logo:
+A simple friendly panda head icon next to the text "AdPanda".
+
+Color theme:
+
+Primary: #111111
+Accent: #22c55e
+Background: #f9fafb
+
+Font:
+Inter or system sans-serif.
+
+---
+
+REGION
+
+Marketplace region:
+
+United Kingdom
+Ireland
+
+Users must be able to select a location when posting adverts.
+
+---
+
+TECH STACK
+
+Frontend:
+React
+Vite
+TypeScript
+TailwindCSS
+
+Routing:
+React Router
+
+State / Data:
+React Query
+
+Backend:
+Node.js
+Express
+
+Database:
+PostgreSQL
+
+ORM:
+Drizzle ORM
+
+Authentication:
+JWT authentication
+bcrypt password hashing
+
+Image Storage:
+Cloudinary
+
+Deployment target:
+Render
+
+Repository:
+GitHub compatible project structure.
+
+---
+
+PROJECT STRUCTURE
+
+Create a clear monorepo structure:
+
+/client
+React frontend
+
+/server
+Express backend
+
+/shared
+shared types
+
+/database
+Drizzle schema
+
+---
+
+DATABASE TABLES
+
+users
+
+id
+name
+email
+password
+createdAt
+
+ads
+
+id
+userId
+title
+description
+price
+category
+condition
+country
+county
+city
+images
+isFeatured
+isSold
+createdAt
+
+messages
+
+id
+adId
+senderId
+receiverId
+content
+createdAt
+
+---
+
+ADMIN SETTINGS
+
+Create an admin configuration variable:
+
+MAX_IMAGES_PER_AD
+
+Default value: 7
+
+The application must allow changing this value easily so the admin can control how many photos a seller can upload.
+
+---
+
+MAIN FEATURES
+
+Users must be able to:
+
+Register
+Login
+Logout
+
+Post adverts
+Upload images
+Browse adverts
+View advert details
+
+Message sellers
+View conversations
+
+Edit adverts
+Delete adverts
+
+View their adverts in a dashboard.
+
+---
+
+ROUTES
+
+Frontend routes must include:
+
+/
+Homepage
+
+/browse
+Browse adverts
+
+/ads/:id
+Advert details
+
+/post-ad
+Create advert
+
+/edit-ad/:id
+Edit advert
+
+/login
+Login page
+
+/register
+Register page
+
+/dashboard
+User dashboard
+
+/messages
+Inbox
+
+---
+
+HOMEPAGE
+
+Display:
+
+Search bar
+Category grid
+Featured adverts
+Latest adverts
+
+Advert cards must show:
+
+Image
+Title
+Price
+Location
+Posted date
+
+---
+
+POST AD PAGE
+
+Form fields:
+
+Title
+Description
+Price
+Category
+Condition
+Location (city or postcode)
+
+Image uploader:
+
+Drag and drop upload
+Preview grid
+Remove image button
+
+Maximum images controlled by:
+
+MAX_IMAGES_PER_AD setting.
+
+---
+
+AD DETAILS PAGE
+
+Display:
+
+Image gallery carousel
+Title
+Price
+Description
+Location
+Seller name
+
+Button:
+
+Contact Seller.
+
+---
+
+MESSAGING SYSTEM
+
+Users must be able to message sellers from the advert page.
+
+Create pages:
+
+/messages
+Inbox
+
+/messages/:conversationId
+Chat thread.
+
+---
+
+USER DASHBOARD
+
+Route:
+/dashboard
+
+Sections:
+
+My Ads
+Messages
+Account
+
+Users must be able to:
+
+Edit adverts
+Delete adverts
+Mark adverts as sold.
+
+---
+
+SECURITY
+
+Add:
+
+Rate limit messaging
+Sanitize advert descriptions
+Prevent XSS input.
+
+---
+
+DEPLOYMENT COMPATIBILITY
+
+Ensure compatibility with:
+
+GitHub repository
+Render hosting
+PostgreSQL database.
+
+Express must serve the React SPA correctly using:
+
+app.use(express.static)
+and a catch-all route that returns index.html.
+
+---
+
+UI REQUIREMENTS
+
+The UI must be clean and spaced correctly.
+
+Important:
+
+Inputs must have labels ABOVE them.
+
+Do not place labels inside inputs.
+
+Avoid overlapping text or broken forms.
+
+Use card layouts for adverts.
+
+Fully responsive design.
+
+---
+
+FINAL RESULT
+
+The finished system should behave like a simplified Gumtree-style marketplace where users can:
+
+register
+login
+post adverts
+upload photos
+browse adverts
+view advert details
+contact sellers
+manage adverts in a dashboard.
